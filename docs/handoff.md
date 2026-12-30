@@ -241,3 +241,17 @@ Saved template (`MPETemplate`, 02:52 UTC): bridge 2 is Rotate, 4 voices, first c
 - Lesson: when notes go missing after Rotate, first compare every instrument copy's settings (audio output, mute, volume, preset) before looking at MIDI. This was found only after hours of measuring MIDI, all of which showed the bridge delivering every note.
 - What the investigation got wrong or left unproven: "cross-talk through the MPC's channel filter" and "the Surge path interferes" were never demonstrated (the per-voice ports, bridge 0.3.0, did not change the symptom). Whether the slide glitches the user heard are also gone has not been confirmed; they may have been partly the same routing error, partly bend range, partly Fabric's own settings. Bridge 0.3.0's Out Ports option is correct and harmless but may not be needed.
 - Templates fixed on the MPC: `MPETemplate`, `MPETemplate_Ports`, `MPETemplate_SendMPE` now send all four Fabric tracks to the same output; the original files are kept next to them as `<name>.xpj.before-route-fix`. `Claude_MPEClean` and `Claude_MPEClean_Ports` were already consistent.
+
+## MPE Stack and SDK 1.2, 2026-12-30
+
+- The user asked for MPE without one track per copy. For **third-party** plugins there is now a
+  prototype, MPE Stack (`stack/`, built with `tools/make_stack.py`). For **built-in** instruments
+  (their Fabric XL and OPx-4 case) no way was found; findings in research.md, "SDK 1.2 and MPC 3.11".
+- Checked on a computer only: `tools/run_tests.sh`, the SDK 1.2 simulator and validator with Simple
+  Synth inside, and a spectrum check (two notes slid in opposite directions land on the right
+  pitches; the bare synth moves both the same way). **Never loaded on an MPC.** First device test:
+  a light plugin, 4 copies, a saved project, then look at *Chs Seen* and the CPU.
+- `tools/setup_sdk.sh` still pins the November SDK. Both existing plugins also build and pass on
+  1.2, which changes how their screens look. Testing a plugin made with 1.2 (`--native`) needs the
+  1.2 simulator: the older one reports a false state failure for plugins with MPE settings.
+- Ask the user which built-in instruments show the MPE pill on 3.11.

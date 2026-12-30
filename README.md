@@ -55,6 +55,10 @@ LinnStrument ─► MIDI track (in: LinnStrument, ch All · out: MPE Bridge MIDI
                                                     └─► track, in ch 4 ─ instrument copy 3 …
 ```
 
+**MPE Stack** (prototype, not yet tried on a device) avoids the extra tracks for third-party
+plugins: it runs several copies of one plugin inside a single plugin track. It cannot hold
+Akai's built-in instruments. See [stack/README.md](stack/README.md).
+
 There is also a recipe that needs no plugins, only one track per channel.
 
 ## Read
@@ -101,6 +105,7 @@ shared/mpe/mpe_router.h   Thru / Rotate / Single routing and conversion (pure lo
 shared/mpe/mpe_entry.h    plugin entry that answers the host's "MPE" capability question
 plugins/MPEBridge/        the router plugin
 plugins/MPESynth/         the MPE synth
+stack/                    MPE Stack: several copies of a plugin behind one track (tools/make_stack.py)
 tests/test_router.cpp     tests with LinnStrument-shaped input
 tools/                    build, test and fetch scripts
 ```

@@ -390,6 +390,32 @@ First device run of bridge 0.2.0 (2026-11-14, user's report and the saved projec
   in different directions cleanly. The glitches reported on 2026-11-12 came from single
   copies listening on all channels, not from Rotate.
 
+## SDK 1.2 and MPC 3.11 (read 2026-12-30, nothing here tried on a device)
+
+Sources: the SDK at tag `v1.2` (2026-12-15), mainly `docs/mpe.md` and `docs/changelog.md`; the
+MPC 3.11 release notes and user guide v3.11 (PDFs, links in sources.md).
+
+- **MPE is now official for SDK instruments.** "When a track's MPE output is on, the MPC gives each
+  sounding note a MIDI channel of its own", with bend, channel pressure and CC 74 just before the
+  note-on. That is presumably the `sendMPE` flag found in project files. The MPC does not send the
+  bend range; it sets the plugin's own MPE settings through a private extension
+  (`effCanDo("mpcMPESettings")`), only when the plugin is put on a track.
+- **Plugin MIDI output is still discarded**, so ports are still the only way to drive other tracks.
+- **No plugin hosting.** Nothing in the SDK lets a plugin create or contain another instrument.
+  A plugin can still load another plugin's *library* itself, which is what MPE Stack does.
+- **Built-in instruments are out of reach for that.** The community looked on a Force (3.9.1 era)
+  and found no library for Hype or TubeSynth: they are part of the MPC program (open-mpc
+  `docs/NOTES.md`, 2026-09-24). Projects list such instruments with the format `MPC`, not `VST`.
+  Not checked for Fabric XL or OPx-4 individually. To check: Fabric XL's folder under a `Synths`
+  directory on the device would contain an `.so` if this were wrong.
+- **No built-in instrument is documented as having gained MPE since the SDK came out.** "MPE" does
+  not occur in any release notes from 3.6 to 3.11, nor in the 3.11 user guide. The SDK mentions
+  "the MPC's own MPE synths" without naming them. AIR documents MPE for the Fabric Vintage
+  collections only (Vol. 1: Pro, Jup, Memorymoog; Vol. 2: Matrix, Andromeda, CS), which predate
+  the SDK. To check on 3.11: MPE instruments carry an **MPE** pill on their tile in Sounds mode and
+  "MPE" beside the name in the plugin browser.
+- The 3.11 guide describes no track folders, groups or hiding, so extra tracks cannot be tucked away.
+
 ## Open questions: check these first on a device
 
 Status after the findings above: question 1 is answered except for seeing the name in a
